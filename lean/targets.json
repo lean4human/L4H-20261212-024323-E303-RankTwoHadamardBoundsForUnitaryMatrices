@@ -24,6 +24,30 @@
           "value": "这项比较问的是，对秩二复矩阵，置换矩阵上的最小值能否在一个与维数无关的因子内逼近酉矩阵上的最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one contributes no rank two matrices. Values of either minimum may be zero. The proof obligation uses a weak inequality and never divides by a minimum.",
+        "correspondence": {
+          "conclusion": "A real constant at least one bounds the permutation minimum by the scaled unitary minimum. The same constant applies in every dimension and for every admissible data matrix for the chosen family.",
+          "correspondence": "Every smaller or equal value in the permutation comparison refers to the chosen minimizing permutation. Compactness and norm continuity give a unitary minimum, and the pointwise bound is equivalent to the paper inequality.",
+          "definitions": "Square complex matrices, the Hadamard product, two-sided unitary invariance and normalization on rank one agree with the paper conventions on printed pages one and two.",
+          "hypotheses": "A normalized unitarily invariant norm is supplied at every positive dimension. The data matrix is complex square of rank exactly two and has no further structural hypothesis.",
+          "reviewer": "site-review-tyuFDBlOPlQeivazCBRQsZcbG-9QZ7BcpAnfRJAhRI8",
+          "scope": "The final question in the discussion explicitly names three inequalities. The target takes the one for the single factor on the unitary group, associated with Problem One.",
+          "source_statement": "The rank two question on printed page nine of version one explicitly names the unitary inequality. The inequality appears in Section One on printed page two."
+        },
+        "dependencies": "The target imports Mathlib for complex matrices, rank, permutations, conjugate transpose, real square root and finite sums. It states the proposition without importing a solution.",
+        "domains": "Dimensions are positive natural numbers. Data, permutation and unitary matrices are square over the complex numbers, and norm values and the uniform constant are real.",
+        "evidence": {
+          "audit_sha256": "85f32c6d3ff2535af5b351c5c59555f8525985edf8b913b61795ddb892a3d5f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d99041e8092602be986517c8e238ed18c37e499d3edea9e76d1f58f294dc0f9"
+        },
+        "nonvacuity": "The Frobenius norm family satisfies the normalization and invariance. Rank two matrices exist in every dimension at least two. The identity belongs to both optimization domains.",
+        "preparer": "site-publication-7d0e84ee04777ffeb70a434e278ceaf9fa86ba98",
+        "reviewer": "site-review-tyuFDBlOPlQeivazCBRQsZcbG-9QZ7BcpAnfRJAhRI8",
+        "source_sha256": "3b5db1e75ce978d44bb2892193c9755b08b7d0ea44abf2172d246e94800c6b59",
+        "target_digest": "2e41b86bf846a9705a5411c0f5941867b08cc0bdd405da592883f3cd7440975e"
+      },
       "source": {
         "authors": [
           "Lei-Hong Zhang",
@@ -35,7 +59,7 @@
         "revision": "7d0e84ee04777ffeb70a434e278ceaf9fa86ba98",
         "sha256": "3b5db1e75ce978d44bb2892193c9755b08b7d0ea44abf2172d246e94800c6b59"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e41b86bf846a9705a5411c0f5941867b08cc0bdd405da592883f3cd7440975e"
     }
   }
