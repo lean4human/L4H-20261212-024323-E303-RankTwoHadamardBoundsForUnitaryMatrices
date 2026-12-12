@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024323-E303-RankTwoHadamardBoundsForUnitaryMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each family of normalized unitarily invariant norms $\\{\\|\\cdot\\|_{\\mathrm{ui},n}\\}_{n\\ge 1}$, does there exist a real constant $c_0\\ge 1$, depending only on the family, such that for every integer $n\\ge 1$ and every $G\\in\\mathbb C^{n\\times n}$ with $\\operatorname{rank}(G)=2$,\n$$\nc_0 \\min_{W\\in\\mathrm U(n)}\\|W\\circ G\\|_{\\mathrm{ui},n}\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n}\\|P\\circ G\\|_{\\mathrm{ui},n}\\,?\n$$\nHere $\\mathrm U(n)$ is the set of complex unitary matrices of size $n$, and $\\mathcal P_n$ is the set of permutation matrices of size $n$.",
+          "title": "The unitary Hadamard product bound for rank-two matrices",
+          "value": "The comparison asks whether optimization over permutation matrices approximates optimization over all unitary matrices up to a factor independent of dimension when the complex data matrix has rank two."
+        },
+        "zh": {
+          "statement": "给定任意一族归一化的酉不变范数 $\\{\\|\\cdot\\|_{\\mathrm{ui},n}\\}_{n\\ge 1}$，是否存在一个仅依赖于该范数族的实常数 $c_0\\ge 1$，使得对每个整数 $n\\ge 1$ 及每个满足 $\\operatorname{rank}(G)=2$ 的矩阵 $G\\in\\mathbb C^{n\\times n}$，都有\n$$\nc_0 \\min_{W\\in\\mathrm U(n)}\\|W\\circ G\\|_{\\mathrm{ui},n}\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n}\\|P\\circ G\\|_{\\mathrm{ui},n}\\,?\n$$\n其中 $\\mathrm U(n)$ 是 $n$ 阶复酉矩阵的集合，$\\mathcal P_n$ 是 $n$ 阶置换矩阵的集合。",
+          "title": "秩二矩阵的酉矩阵哈达玛积界",
+          "value": "这项比较问的是，对秩二复矩阵，置换矩阵上的最小值能否在一个与维数无关的因子内逼近酉矩阵上的最小值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lei-Hong Zhang",
+          "Ren-Cang Li"
+        ],
+        "locator": "Section Five, page nine, the question in the paragraph beginning “The structured matrices above have rank at most two,” specifically the part about equation one point three. Section One, page two, states the inequality.",
+        "path": "README.md",
+        "prior_credit": "Ren-Cang Li posed the underlying minimization comparison as Problem One in his 1998 paper. Zhang and Li formulate the unitary reverse inequality in Section One and ask about rank exactly two in Section Five. In Section One they credit the proof technique of Hoffman and Wielandt for the Frobenius-norm equality.",
+        "revision": "7d0e84ee04777ffeb70a434e278ceaf9fa86ba98",
+        "sha256": "3b5db1e75ce978d44bb2892193c9755b08b7d0ea44abf2172d246e94800c6b59"
+      },
+      "state": "preparing",
+      "target_digest": "2e41b86bf846a9705a5411c0f5941867b08cc0bdd405da592883f3cd7440975e"
+    }
+  }
 }
