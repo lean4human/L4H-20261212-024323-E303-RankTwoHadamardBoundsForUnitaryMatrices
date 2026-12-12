@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is outside the paper scope and places no condition on the extraneous component of the Lean family.",
+      "clause": "norm-family-and-axioms",
+      "conclusion": "The hypotheses make every later norm expression real and nonnegative and imply continuity on each finite dimensional matrix space.",
+      "definitions": "Nonnegativity, a zero value exactly at the zero matrix, complex absolute homogeneity and subadditivity are the standard complex norm axioms.",
+      "dependencies": "Finite dimensional norm continuity follows from the norm laws, equivalence of norms and continuity of the entry coordinates.",
+      "hypotheses": "The laws hold on the full complex square matrix space in each positive dimension, including matrices of every rank.",
+      "nonvacuity": "The Frobenius norm provides a family obeying all the norm laws simultaneously at every positive dimension.",
+      "quantifiers": "The norm family is universally quantified before choosing a constant, and the norm laws are required at every positive dimension.",
+      "scope_and_credit": "The size-generic norm convention is stated on page two and the normalized invariant norm is introduced on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition applies to the zero matrix and to dimension one as part of the family definition.",
+      "clause": "unitary-invariance",
+      "conclusion": "The norm of the two-sided product equals the original norm. Setting one multiplying matrix to the identity gives each one-sided invariance.",
+      "definitions": "The unitary predicate requires both products of the matrix and its conjugate transpose to equal the identity.",
+      "dependencies": "The Lean clause uses complex conjugate transpose, ordinary square matrix multiplication and the identity matrix.",
+      "hypotheses": "Both multiplying matrices must be unitary. The norm argument between them ranges over the entire square matrix space.",
+      "nonvacuity": "The identity matrix is unitary in every positive dimension and the Frobenius norm is invariant under unitary multiplication.",
+      "quantifiers": "For every positive dimension the invariant-norm assumption ranges over two arbitrary unitary matrices and an arbitrary data matrix of that dimension.",
+      "scope_and_credit": "This is the unitarily invariant norm convention used by Zhang and Li throughout the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix already has norm zero from the norm axioms. At dimension one rank one inputs are the nonzero scalar matrices.",
+      "clause": "rank-one-normalization",
+      "conclusion": "The Lean value is the single nonzero singular value on this class and hence implements the required rank one normalization.",
+      "definitions": "The square root of the sum of the squared moduli of the entries is the Frobenius norm. A rank one matrix has a single nonzero singular value, so this equals its spectral norm.",
+      "dependencies": "The expression uses Mathlib matrix rank, complex absolute values, finite sums and the real square root.",
+      "hypotheses": "The hypothesis on the normalization input is rank one. The data matrix in the resulting inequality is quantified separately at rank two.",
+      "nonvacuity": "The matrix with a single entry one provides a rank one example at each positive dimension.",
+      "quantifiers": "For each positive dimension, the normalization holds for every square complex matrix of rank exactly one.",
+      "scope_and_credit": "The normalization is specified on printed page one and applies to every admitted norm family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries give zero in the corresponding product entries. The operation is defined even when one input is the zero matrix.",
+      "clause": "hadamard-product",
+      "conclusion": "The expression assigned to each entry agrees with the paper definition and supplies the matrix inside every norm in the claim.",
+      "definitions": "Each entry is the product of the two complex entries at that same position. The index type has exactly the matrix dimension elements.",
+      "dependencies": "The local definition is expressed directly by complex multiplication on entries using the Mathlib matrix type.",
+      "hypotheses": "Both inputs are square complex matrices of the same dimension, as required in the paper for the two factors.",
+      "nonvacuity": "Every complex matrix can be used as an input. A permutation matrix or unitary matrix is an admissible first input at its dimension.",
+      "quantifiers": "The definition determines the product for all pairs of same-size square matrices and at each pair of row and column indices.",
+      "scope_and_credit": "The Hadamard product is introduced on printed page one. The same operation is used on the unitary and permutation sides of the bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one has no rank two matrix. The rank premise excludes the zero matrix and all rank one matrices.",
+      "clause": "uniform-constant-and-rank-two-domain",
+      "conclusion": "The same constant must work for every admissible matrix at every positive dimension. A bound can use the maximum of its constant and one because the scaled minimum is nonnegative.",
+      "definitions": "The square matrix type uses the same finite index type for rows and columns, with complex coefficients and rank measured over the complex numbers.",
+      "dependencies": "The scalar order is the usual real order and the matrix rank is the Mathlib rank over the complex entries.",
+      "hypotheses": "The size is positive, the matrix has rank exactly two and the norm family satisfies the stated laws at every positive size.",
+      "nonvacuity": "Every dimension at least two has an example with two diagonal ones and other entries zero. A normalized family exists, for example the Frobenius norm family.",
+      "quantifiers": "After fixing a whole norm family, the target chooses a single real constant before quantifying over dimension, data matrix and permutation witness.",
+      "scope_and_credit": "Printed page nine expressly asks about the sole rank two assumption and refers back to the dimension uniform inequality on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied minimizers are allowed and the minimizing value may equal zero. The clause requires only one minimizing permutation.",
+      "clause": "attained-permutation-minimum",
+      "conclusion": "The chosen value is attained by its permutation and is at most every other permutation value. These facts characterize the displayed permutation minimum.",
+      "definitions": "The permutation matrix of a finite permutation has exactly one unit entry in each row and column, giving all permutation matrices in the comparison.",
+      "dependencies": "The representation uses Mathlib finite permutations and their complex permutation matrices. The witness clause expresses finite minimization inside the proposition.",
+      "hypotheses": "The norm family, constant, dimension and data matrix are already fixed. The witness can depend on the data matrix and norm.",
+      "nonvacuity": "The set of permutations is finite and includes the identity, so every real-valued permutation objective has a minimizer.",
+      "quantifiers": "For every admissible data matrix the target chooses one permutation, then compares its value with the values for all permutations of the same index set.",
+      "scope_and_credit": "The right hand side of the original unitary bound is the minimum over the permutation matrices of that size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is always in the domain. The unitary conditions still define a nonempty group at dimension one.",
+      "clause": "unitary-domain-and-pointwise-bound",
+      "conclusion": "The pointwise formulation ranges over exactly the matrices in the paper minimum on the unitary side.",
+      "definitions": "A unitary matrix has its complex conjugate transpose as its two-sided matrix inverse. The Lean predicate spells out both identities.",
+      "dependencies": "The domain is implemented using Mathlib conjugate transpose, square matrix multiplication and identity.",
+      "hypotheses": "The matrix tested in the inequality must be a unitary complex square matrix of the same size as the data matrix.",
+      "nonvacuity": "The identity and all permutation matrices are members of the unitary group. The set is closed and bounded in its finite dimensional matrix space.",
+      "quantifiers": "At every admitted dimension the unitary predicate describes the domain of the universal quantifier over matrices in the bound.",
+      "scope_and_credit": "Printed page two identifies the unitary feasible set for Problem One. The Frobenius equality uses this same feasible set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero values of either minimum are permitted. The argument uses order preservation under multiplication by the nonnegative constant and requires no quotient.",
+      "clause": "reverse-inequality",
+      "conclusion": "The minimum permutation value is at most the constant times the unitary objective at every feasible point. Evaluating at a unitary minimizer gives exactly the displayed inequality, and the displayed inequality implies the pointwise bound.",
+      "definitions": "The permutation value is its attained minimum and the expression multiplied by the constant is the norm of a single Hadamard product.",
+      "dependencies": "Continuity of entrywise multiplication and of a finite dimensional norm is used to identify the pointwise Lean condition with the paper minimum.",
+      "hypotheses": "The multiplier is at least one and the unitary variable ranges over the compact group of square unitary matrices at the same dimension.",
+      "nonvacuity": "The unitary minimum is attained by compactness and continuity, and the permutation minimum is attained on its finite nonempty domain.",
+      "quantifiers": "After selecting the permutation minimizer for the given data matrix, the lower bound is required for each unitary matrix with the previously fixed constant.",
+      "scope_and_credit": "This is the rank two instance of the unitary comparison on printed page two. The paper records the Frobenius result as a special case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d99041e8092602be986517c8e238ed18c37e499d3edea9e76d1f58f294dc0f9",
+  "repository": "lean4human/L4H-20261212-024323-E303-RankTwoHadamardBoundsForUnitaryMatrices",
+  "reviewer_operation": "site-review-tyuFDBlOPlQeivazCBRQsZcbG-9QZ7BcpAnfRJAhRI8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The discussion on printed page nine expressly asks about the unitary inequality at rank exactly two, with the structured examples removed. Printed pages one and two supply the field, the normalized unitarily invariant norm family, the Hadamard product, the two feasible sets and the dimension uniform bound. The clauses account for every one of these conditions, the norm axioms, the attained permutation minimum and the equivalent lower bound at each unitary matrix. The Frobenius equality is a special case, and the fixed rank one product theorem concerns a separate question.",
+  "source_digest": "3b5db1e75ce978d44bb2892193c9755b08b7d0ea44abf2172d246e94800c6b59",
+  "target_id": "proposition"
+}

@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n\\ge 1$, the norm $\\|\\cdot\\|_{\\mathrm{ui},n}$ on $\\mathbb C^{n\\times n}$ is invariant under left and right multiplication by unitary matrices and agrees with the spectral norm $\\|\\cdot\\|_2$ on matrices of rank one.",
+      "id": "norm-family-and-axioms",
+      "lean_fragment": "∀ N : (n : ℕ) → SquareMatrix n → ℝ,\n    (∀ (n : ℕ), 1 ≤ n →\n      (∀ A : SquareMatrix n, 0 ≤ N n A) ∧\n      (∀ A : SquareMatrix n, N n A = 0 ↔ A = 0) ∧\n      (∀ (a : ℂ) (A : SquareMatrix n), N n (a • A) = ‖a‖ * N n A) ∧\n      (∀ A B : SquareMatrix n, N n (A + B) ≤ N n A + N n B) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 1$, the norm $\\|\\cdot\\|_{\\mathrm{ui},n}$ on $\\mathbb C^{n\\times n}$ is invariant under left and right multiplication by unitary matrices and agrees with the spectral norm $\\|\\cdot\\|_2$ on matrices of rank one.",
+      "id": "unitary-invariance",
+      "lean_fragment": "      (∀ U V A : SquareMatrix n, isUnitary n U → isUnitary n V →\n        N n (U * A * V) = N n A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 1$, the norm $\\|\\cdot\\|_{\\mathrm{ui},n}$ on $\\mathbb C^{n\\times n}$ is invariant under left and right multiplication by unitary matrices and agrees with the spectral norm $\\|\\cdot\\|_2$ on matrices of rank one.",
+      "id": "rank-one-normalization",
+      "lean_fragment": "      (∀ A : SquareMatrix n, Matrix.rank A = 1 →\n        N n A = Real.sqrt (Finset.univ.sum (fun i : Fin n =>\n          Finset.univ.sum (fun j : Fin n => ‖A i j‖ ^ 2))))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Hadamard product is given by $(A\\circ B)_{ij}=A_{ij}B_{ij}$.",
+      "id": "hadamard-product",
+      "lean_fragment": "  let hadamard : (n : ℕ) → SquareMatrix n → SquareMatrix n → SquareMatrix n :=\n    fun _ A B i j => A i j * B i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each family of normalized unitarily invariant norms $\\{\\|\\cdot\\|_{\\mathrm{ui},n}\\}_{n\\ge 1}$, does there exist a real constant $c_0\\ge 1$, depending only on the family, such that for every integer $n\\ge 1$ and every $G\\in\\mathbb C^{n\\times n}$ with $\\operatorname{rank}(G)=2$,",
+      "id": "uniform-constant-and-rank-two-domain",
+      "lean_fragment": "    ∃ c : ℝ, 1 ≤ c ∧\n      ∀ (n : ℕ), 1 ≤ n → ∀ G : SquareMatrix n, Matrix.rank G = 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\min_{P\\in\\mathcal P_n}\\|P\\circ G\\|_{\\mathrm{ui},n}",
+      "id": "attained-permutation-minimum",
+      "lean_fragment": "        ∃ σ : Equiv.Perm (Fin n),\n          let minimum := N n (hadamard n (σ.permMatrix ℂ) G)\n          (∀ τ : Equiv.Perm (Fin n),\n            minimum ≤ N n (hadamard n (τ.permMatrix ℂ) G)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_0 \\min_{W\\in\\mathrm U(n)}\\|W\\circ G\\|_{\\mathrm{ui},n}\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n}\\|P\\circ G\\|_{\\mathrm{ui},n}\\,?\n$$\nHere $\\mathrm U(n)$ is the set of complex unitary matrices of size $n$, and $\\mathcal P_n$ is the set of permutation matrices of size $n$.",
+      "id": "unitary-domain-and-pointwise-bound",
+      "lean_fragment": "let isUnitary := fun (n : ℕ) (U : SquareMatrix n) =>\n    Matrix.conjTranspose U * U = 1 ∧ U * Matrix.conjTranspose U = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_0 \\min_{W\\in\\mathrm U(n)}\\|W\\circ G\\|_{\\mathrm{ui},n}\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n}\\|P\\circ G\\|_{\\mathrm{ui},n}\\,?",
+      "id": "reverse-inequality",
+      "lean_fragment": "          (∀ W : SquareMatrix n, isUnitary n W →\n            minimum ≤ c * N n (hadamard n W G))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d0e84ee04777ffeb70a434e278ceaf9fa86ba98",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states the rank two question as a single proposition. One constant serves each norm family across all positive dimensions and all rank two data matrices. For each data matrix a minimizing permutation is chosen, and its value must be bounded by the scaled norm at every unitary matrix.",
+      "credit": "Lei-Hong Zhang and Ren-Cang Li pose the unrestricted rank two subquestion in Section Five of their 2026 preprint. They attribute the underlying minimization comparison to Ren-Cang Li and the Frobenius norm equality to the proof technique of Hoffman and Wielandt.",
+      "motivation": "In eigenvalue perturbation theory, Hadamard product estimates compare continuous optimization over unitary matrices with discrete optimization over permutations. The rank two question asks whether the permutation minimum is bounded by a dimension independent multiple of the unitary minimum across all complex data matrices of that rank.",
+      "statement": "For each family of normalized unitarily invariant norms $\\{\\|\\cdot\\|_{\\mathrm{ui},n}\\}_{n\\ge 1}$, does there exist a real constant $c_0\\ge 1$, depending only on the family, such that for every integer $n\\ge 1$ and every $G\\in\\mathbb C^{n\\times n}$ with $\\operatorname{rank}(G)=2$,\n$$\nc_0 \\min_{W\\in\\mathrm U(n)}\\|W\\circ G\\|_{\\mathrm{ui},n}\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n}\\|P\\circ G\\|_{\\mathrm{ui},n}\\,?\n$$\nHere $\\mathrm U(n)$ is the set of complex unitary matrices of size $n$, and $\\mathcal P_n$ is the set of permutation matrices of size $n$.",
+      "title": "The unitary Hadamard product bound for rank-two matrices"
+    },
+    "zh": {
+      "contribution": "形式化命题对每族归一化的酉不变范数选取一个统一常数，覆盖所有正整数维数及秩恰为二的复方阵。命题以一个达到最小值的置换为见证，要求每个酉矩阵对应的范数乘上统一常数后都至少等于该最小值。",
+      "credit": "Lei-Hong Zhang 和 Ren-Cang Li 在二〇二六年预印本第五节提出不带额外结构条件的秩二子问。底层极小值比较问题由论文归于 Ren-Cang Li，Frobenius 范数等式沿用 Hoffman 和 Wielandt 的证明方法。",
+      "motivation": "特征值扰动理论中的哈达玛积估计带来一个比较问题，即如何用有限个置换矩阵上的优化结果估计所有酉矩阵上的最小值。作者询问当复方阵的秩恰为二时，这种估计能否使用与维数和数据矩阵无关的常数。",
+      "statement": "给定任意一族归一化的酉不变范数 $\\{\\|\\cdot\\|_{\\mathrm{ui},n}\\}_{n\\ge 1}$，是否存在一个仅依赖于该范数族的实常数 $c_0\\ge 1$，使得对每个整数 $n\\ge 1$ 及每个满足 $\\operatorname{rank}(G)=2$ 的矩阵 $G\\in\\mathbb C^{n\\times n}$，都有\n$$\nc_0 \\min_{W\\in\\mathrm U(n)}\\|W\\circ G\\|_{\\mathrm{ui},n}\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n}\\|P\\circ G\\|_{\\mathrm{ui},n}\\,?\n$$\n其中 $\\mathrm U(n)$ 是 $n$ 阶复酉矩阵的集合，$\\mathcal P_n$ 是 $n$ 阶置换矩阵的集合。",
+      "title": "秩二矩阵的酉矩阵哈达玛积界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024323-E303-RankTwoHadamardBoundsForUnitaryMatrices",
+  "review_scope": {
+    "boundary_cases": "Dimension one contributes no rank two matrices. Values of either minimum may be zero. The proof obligation uses a weak inequality and never divides by a minimum.",
+    "correspondence": {
+      "conclusion": "A real constant at least one bounds the permutation minimum by the scaled unitary minimum. The same constant applies in every dimension and for every admissible data matrix for the chosen family.",
+      "correspondence": "Every smaller or equal value in the permutation comparison refers to the chosen minimizing permutation. Compactness and norm continuity give a unitary minimum, and the pointwise bound is equivalent to the paper inequality.",
+      "definitions": "Square complex matrices, the Hadamard product, two-sided unitary invariance and normalization on rank one agree with the paper conventions on printed pages one and two.",
+      "hypotheses": "A normalized unitarily invariant norm is supplied at every positive dimension. The data matrix is complex square of rank exactly two and has no further structural hypothesis.",
+      "reviewer": "site-review-tyuFDBlOPlQeivazCBRQsZcbG-9QZ7BcpAnfRJAhRI8",
+      "scope": "The final question in the discussion explicitly names three inequalities. The target takes the one for the single factor on the unitary group, associated with Problem One.",
+      "source_statement": "The rank two question on printed page nine of version one explicitly names the unitary inequality. The inequality appears in Section One on printed page two."
+    },
+    "dependencies": "The target imports Mathlib for complex matrices, rank, permutations, conjugate transpose, real square root and finite sums. It states the proposition without importing a solution.",
+    "domains": "Dimensions are positive natural numbers. Data, permutation and unitary matrices are square over the complex numbers, and norm values and the uniform constant are real.",
+    "nonvacuity": "The Frobenius norm family satisfies the normalization and invariance. Rank two matrices exist in every dimension at least two. The identity belongs to both optimization domains.",
+    "preparer": "site-publication-7d0e84ee04777ffeb70a434e278ceaf9fa86ba98",
+    "reviewer": "site-review-tyuFDBlOPlQeivazCBRQsZcbG-9QZ7BcpAnfRJAhRI8",
+    "source_sha256": "3b5db1e75ce978d44bb2892193c9755b08b7d0ea44abf2172d246e94800c6b59",
+    "target_digest": "2e41b86bf846a9705a5411c0f5941867b08cc0bdd405da592883f3cd7440975e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lei-Hong Zhang",
+      "Ren-Cang Li"
+    ],
+    "locator": "Section Five, page nine, the question in the paragraph beginning “The structured matrices above have rank at most two,” specifically the part about equation one point three. Section One, page two, states the inequality.",
+    "path": "README.md",
+    "prior_credit": "Ren-Cang Li posed the underlying minimization comparison as Problem One in his 1998 paper. Zhang and Li formulate the unitary reverse inequality in Section One and ask about rank exactly two in Section Five. In Section One they credit the proof technique of Hoffman and Wielandt for the Frobenius-norm equality.",
+    "revision": "7d0e84ee04777ffeb70a434e278ceaf9fa86ba98",
+    "sha256": "3b5db1e75ce978d44bb2892193c9755b08b7d0ea44abf2172d246e94800c6b59"
+  },
+  "source_digest": "3b5db1e75ce978d44bb2892193c9755b08b7d0ea44abf2172d246e94800c6b59",
+  "sources": {
+    "README.md": {
+      "sha256": "3b5db1e75ce978d44bb2892193c9755b08b7d0ea44abf2172d246e94800c6b59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let SquareMatrix : ℕ → Type := fun n => Matrix (Fin n) (Fin n) ℂ\n  let isUnitary := fun (n : ℕ) (U : SquareMatrix n) =>\n    Matrix.conjTranspose U * U = 1 ∧ U * Matrix.conjTranspose U = 1\n  let hadamard : (n : ℕ) → SquareMatrix n → SquareMatrix n → SquareMatrix n :=\n    fun _ A B i j => A i j * B i j\n  ∀ N : (n : ℕ) → SquareMatrix n → ℝ,\n    (∀ (n : ℕ), 1 ≤ n →\n      (∀ A : SquareMatrix n, 0 ≤ N n A) ∧\n      (∀ A : SquareMatrix n, N n A = 0 ↔ A = 0) ∧\n      (∀ (a : ℂ) (A : SquareMatrix n), N n (a • A) = ‖a‖ * N n A) ∧\n      (∀ A B : SquareMatrix n, N n (A + B) ≤ N n A + N n B) ∧\n      (∀ U V A : SquareMatrix n, isUnitary n U → isUnitary n V →\n        N n (U * A * V) = N n A) ∧\n      (∀ A : SquareMatrix n, Matrix.rank A = 1 →\n        N n A = Real.sqrt (Finset.univ.sum (fun i : Fin n =>\n          Finset.univ.sum (fun j : Fin n => ‖A i j‖ ^ 2))))) →\n    ∃ c : ℝ, 1 ≤ c ∧\n      ∀ (n : ℕ), 1 ≤ n → ∀ G : SquareMatrix n, Matrix.rank G = 2 →\n        ∃ σ : Equiv.Perm (Fin n),\n          let minimum := N n (hadamard n (σ.permMatrix ℂ) G)\n          (∀ τ : Equiv.Perm (Fin n),\n            minimum ≤ N n (hadamard n (τ.permMatrix ℂ) G)) ∧\n          (∀ W : SquareMatrix n, isUnitary n W →\n            minimum ≤ c * N n (hadamard n W G))\n",
+    "state": "preparing",
+    "target_digest": "2e41b86bf846a9705a5411c0f5941867b08cc0bdd405da592883f3cd7440975e"
+  },
+  "target_id": "proposition"
+}
